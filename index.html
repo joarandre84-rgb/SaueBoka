@@ -118,4 +118,27 @@
 </main>
 <footer>SaueBoka · Data blir lagra på denne eininga</footer>
 <script src="app.js?v=10"></script>
+
+<script>
+/* Safe display fallback: reads existing records without changing saved data. */
+(function(){
+ try {
+  const raw=localStorage.getItem("saueboka-v1");
+  if(!raw) return;
+  const data=JSON.parse(raw);
+  if(!Array.isArray(data.animals)) return;
+  const list=document.getElementById("animalList");
+  if(!list) return;
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const animals=data.animals;
+  const ewes=animals.filter(a=>!["Søyelam","Værlam","Ukjent"].includes(a.type));
+  const lambs=animals.filter(a=>["Søyelam","Værlam","Ukjent"].includes(a.type));
+  const e=document.getElementById("eweTotal"); if(e)e.textContent=ewes.length;
+  const l=document.getElementById("lambTotal"); if(l)l.textContent=lambs.length;
+  const count=document.getElementById("animalCount"); if(count)count.textContent=animals.length;
+  list.innerHTML=ewes.length?ewes.map(a=>'<div class="animal"><div><strong>'+esc(a.tag||a.id)+'</strong><span class="muted">'+esc(a.type||"Søye")+'</span></div></div>').join(""):"Ingen søyer registrerte enno.";
+ } catch(err) { console.error("SaueBoka fallback",err); }
+})();
+</script>
+
 </body></html>
