@@ -36,12 +36,21 @@
   </section>
 
   <section id="animals" class="page">
-    <div class="heading-row"><h2>Sauer</h2><button id="addAnimalBtn">+ Legg til sau</button></div>
+    <div class="heading-row"><h2>Sauer og lam</h2><button id="addAnimalBtn">+ Legg til dyr</button></div>
     <form id="animalForm" class="panel form" hidden>
       <h3>Nytt dyr</h3>
       <label>Øyremerke / individnummer<input id="animalId" required placeholder="Til dømes NO 123456789"></label>
       <label>Namn (valfritt)<input id="animalName" placeholder="Namn"></label>
-      <label>Merknad<textarea id="animalNote" rows="2" placeholder="Valfri merknad"></textarea></label>
+      <label>Dyreslag / kjønn
+        <select id="animalType" required>
+          <option value="Søye">Søye</option>
+          <option value="Vær">Vær</option>
+          <option value="Søyelam">Søyelam</option>
+          <option value="Værlam">Værlam</option>
+        </select>
+      </label>
+      <label>Helse / behandling<textarea id="animalHealth" rows="3" placeholder="Til dømes sjukdom, behandling, medisin eller dato"></textarea></label>
+      <label>Andre merknader<textarea id="animalNote" rows="2" placeholder="Andre opplysningar om dyret"></textarea></label>
       <div class="actions"><button type="submit">Lagre dyr</button><button type="button" class="secondary" id="cancelAnimal">Avbryt</button></div>
     </form>
     <div id="animalList" class="list empty">Ingen dyr registrerte enno.</div>
