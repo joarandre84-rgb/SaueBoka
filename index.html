@@ -46,9 +46,6 @@
       <label>Dyreslag / kjønn
         <select id="animalType" required>
           <option value="Søye">Søye</option>
-          
-          
-        </select>
       </label>
       <label>Helse / behandling<textarea id="animalHealth" rows="3" placeholder="Til dømes sjukdom, behandling, medisin eller dato"></textarea></label>
       <label>Andre merknader<textarea id="animalNote" rows="2" placeholder="Andre opplysningar om dyret"></textarea></label>
@@ -68,12 +65,13 @@
     </div>
     <form id="lambForm" class="panel form" hidden>
       <h3>Nytt lam</h3>
-      <label>Øyremerke / individnummer<input id="lambId" required placeholder="Øyremerke"></label>
+      <label>Øyremerke / tag (kan fyllast inn seinare)<input id="lambTag" placeholder="Merkast etter nokre dagar"></label>
       <label>Namn (valfritt)<input id="lambName" placeholder="Namn"></label>
-      <label>Kjønn<select id="lambType"><option value="Søyelam">Søyelam</option><option value="Værlam">Værlam</option></select></label>
+      <label>Kjønn<select id="lambType"><option value="Ukjent">Ikkje bestemt enno</option><option value="Søyelam">Søyelam</option><option value="Værlam">Værlam</option></select></label>
+      <label>Fødselsdato<input id="lambDate" type="date" required></label>
       <label>Mor (søye)<select id="lambMother" required><option value="">Vel mor</option></select></label>
       <label>Far (vær)<select id="lambFather"><option value="">Vel far (valfritt)</option></select></label>
-      <label>Merknader<textarea id="lambNote" rows="2" placeholder="Andre opplysningar"></textarea></label>
+      <label>Merknader<textarea id="lambNote" rows="2" placeholder="Til dømes fødsel, råmjølk eller hjelp"></textarea></label>
       <div class="actions"><button type="submit">Lagre lam</button><button type="button" class="secondary" id="cancelLamb">Avbryt</button></div>
     </form>
     <div id="lambList" class="list empty">Ingen lam registrerte enno.</div>
