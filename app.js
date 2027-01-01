@@ -7,6 +7,8 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function animal(id){return db.animals.find(a=>a.id===id)}
 function render(){
  $("animalCount").textContent=db.animals.length;$("weightCount").textContent=db.weights.length;
+ $("eweTotal").textContent=db.animals.filter(a=>a.type==="Søye").length;
+ $("lambTotal").textContent=db.animals.filter(a=>a.type==="Søyelam"||a.type==="Værlam").length;
  $("animalList").classList.toggle("empty",!db.animals.length);
  $("animalList").innerHTML=db.animals.length?db.animals.map(a=>`<div class="animal"><div><strong>${esc(a.id)}${a.name?" · "+esc(a.name):""}</strong><span class="muted">${esc(a.type||"Sau")}</span>${a.health?`<span class="muted">Helse: ${esc(a.health)}</span>`:""}${a.note?`<span class="muted">${esc(a.note)}</span>`:""}</div><button class="secondary" data-delete="${esc(a.id)}">Slett</button></div>`).join(""):"Ingen dyr registrerte enno.";
  $("weightAnimal").innerHTML='<option value="">Vel øyremerke</option>'+db.animals.map(a=>`<option value="${esc(a.id)}">${esc(a.id)} · ${esc(a.type||"Sau")}${a.name?" · "+esc(a.name):""}</option>`).join("");
