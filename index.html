@@ -17,7 +17,9 @@
 <main>
   <nav class="tabs" aria-label="Hovudmeny">
     <button class="tab active" data-page="overview">Oversikt</button>
-    <button class="tab" data-page="animals">Sauer</button>
+    <button class="tab" data-page="animals">Søyer</button>
+    <button class="tab" data-page="lambs">Lam</button>
+    <button class="tab" data-page="rams">Værar</button>
     <button class="tab" data-page="weights">Vekter</button>
     <button class="tab" data-page="settings">Data</button>
   </nav>
@@ -45,8 +47,7 @@
         <select id="animalType" required>
           <option value="Søye">Søye</option>
           <option value="Vær">Vær</option>
-          <option value="Søyelam">Søyelam</option>
-          <option value="Værlam">Værlam</option>
+          
         </select>
       </label>
       <label>Helse / behandling<textarea id="animalHealth" rows="3" placeholder="Til dømes sjukdom, behandling, medisin eller dato"></textarea></label>
@@ -58,6 +59,37 @@
       <article class="stat"><span>Lam totalt</span><strong id="lambTotal">0</strong></article>
     </div>
     <div id="animalList" class="list empty">Ingen dyr registrerte enno.</div>
+  </section>
+
+  <section id="lambs" class="page">
+    <div class="heading-row"><h2>Lam</h2><button id="addLambBtn">+ Legg til lam</button></div>
+    <div class="stats animal-totals">
+      <article class="stat"><span>Lam totalt</span><strong id="lambPageTotal">0</strong></article>
+    </div>
+    <form id="lambForm" class="panel form" hidden>
+      <h3>Nytt lam</h3>
+      <label>Øyremerke / individnummer<input id="lambId" required placeholder="Øyremerke"></label>
+      <label>Namn (valfritt)<input id="lambName" placeholder="Namn"></label>
+      <label>Kjønn<select id="lambType"><option value="Søyelam">Søyelam</option><option value="Værlam">Værlam</option></select></label>
+      <label>Mor (søye)<select id="lambMother" required><option value="">Vel mor</option></select></label>
+      <label>Far (vær)<select id="lambFather"><option value="">Vel far (valfritt)</option></select></label>
+      <label>Merknader<textarea id="lambNote" rows="2" placeholder="Andre opplysningar"></textarea></label>
+      <div class="actions"><button type="submit">Lagre lam</button><button type="button" class="secondary" id="cancelLamb">Avbryt</button></div>
+    </form>
+    <div id="lambList" class="list empty">Ingen lam registrerte enno.</div>
+  </section>
+
+  <section id="rams" class="page">
+    <div class="heading-row"><h2>Værar</h2><button id="addRamBtn">+ Registrer vær</button></div>
+    <form id="ramForm" class="panel form" hidden>
+      <h3>Ny vær</h3>
+      <label>År<input id="ramYear" type="number" min="2000" max="2100" required></label>
+      <label>Namn<input id="ramName" required placeholder="Namn på væren"></label>
+      <label>Øyremerke / tag<input id="ramTag" required placeholder="Øyremerke eller tag"></label>
+      <label>Merknader<textarea id="ramNote" rows="2" placeholder="Andre opplysningar"></textarea></label>
+      <div class="actions"><button type="submit">Lagre vær</button><button type="button" class="secondary" id="cancelRam">Avbryt</button></div>
+    </form>
+    <div id="ramList" class="list empty">Ingen værar registrerte enno.</div>
   </section>
 
   <section id="weights" class="page">
