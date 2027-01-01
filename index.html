@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#315b3b">
+<title>SaueBoka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">🐑</span><div><h1>SaueBoka</h1><p>Digital sauebok</p></div></div>
+  <button id="installBtn" class="light" hidden>Installer app</button>
+</header>
+<main>
+  <nav class="tabs" aria-label="Hovudmeny">
+    <button class="tab active" data-page="overview">Oversikt</button>
+    <button class="tab" data-page="animals">Sauer</button>
+    <button class="tab" data-page="weights">Vekter</button>
+    <button class="tab" data-page="settings">Data</button>
+  </nav>
+
+  <section id="overview" class="page active">
+    <h2>Oversikt</h2>
+    <div class="stats">
+      <article class="stat"><span>Registrerte dyr</span><strong id="animalCount">0</strong></article>
+      <article class="stat"><span>Vektregistreringar</span><strong id="weightCount">0</strong></article>
+    </div>
+    <div class="panel">
+      <h3>Siste vektregistreringar</h3>
+      <div id="recentWeights" class="empty">Ingen vekter registrerte enno.</div>
+    </div>
+    <p class="hint">Start med å registrere dyra dine. Deretter kan du føre inn levande vekt før slakting.</p>
+  </section>
+
+  <section id="animals" class="page">
+    <div class="heading-row"><h2>Sauer</h2><button id="addAnimalBtn">+ Legg til sau</button></div>
+    <form id="animalForm" class="panel form" hidden>
+      <h3>Nytt dyr</h3>
+      <label>Øyremerke / individnummer<input id="animalId" required placeholder="Til dømes NO 123456789"></label>
+      <label>Namn (valfritt)<input id="animalName" placeholder="Namn"></label>
+      <label>Merknad<textarea id="animalNote" rows="2" placeholder="Valfri merknad"></textarea></label>
+      <div class="actions"><button type="submit">Lagre dyr</button><button type="button" class="secondary" id="cancelAnimal">Avbryt</button></div>
+    </form>
+    <div id="animalList" class="list empty">Ingen dyr registrerte enno.</div>
+  </section>
+
+  <section id="weights" class="page">
+    <h2>Levande vekt</h2>
+    <form id="weightForm" class="panel form">
+      <label>Vel dyr<select id="weightAnimal" required><option value="">Vel øyremerke</option></select></label>
+      <label>Dato<input id="weightDate" type="date" required></label>
+      <label>Levande vekt (kg)<input id="weightKg" type="number" min="0.1" max="300" step="0.1" required placeholder="Til dømes 48,5"></label>
+      <label>Merknad (valfritt)<textarea id="weightNote" rows="2" placeholder="Til dømes før levering til slakt"></textarea></label>
+      <button type="submit">Lagre vekt</button>
+    </form>
+    <div class="panel"><h3>Vekthistorikk</h3><div id="weightHistory" class="empty">Ingen vekter registrerte enno.</div></div>
+  </section>
+
+  <section id="settings" class="page">
+    <h2>Data og sikkerheitskopi</h2>
+    <div class="panel">
+      <h3>Ta vare på data</h3>
+      <p>Eksporter ei sikkerheitskopi av SaueBoka til ei JSON-fil. Importer fila att om du byter eining eller nettlesar.</p>
+      <div class="actions"><button id="exportBtn">Eksporter sikkerheitskopi</button><label class="file-label">Importer sikkerheitskopi<input id="importFile" type="file" accept=".json,application/json"></label></div>
+    </div>
+    <div class="panel">
+      <h3>Om denne versjonen</h3>
+      <p>Denne testversjonen lagrar data lokalt i nettlesaren på denne eininga. Ho har ikkje felles innlogging eller automatisk synkronisering mellom fleire personar enno.</p>
+    </div>
+  </section>
+</main>
+<footer>SaueBoka · Data blir lagra på denne eininga</footer>
+<script src="app.js"></script>
+</body></html>
