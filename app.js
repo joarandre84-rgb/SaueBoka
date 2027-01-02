@@ -19,7 +19,7 @@ function openAnimalHistory(id){activeHistoryId=id;const a=db.animals.find(x=>x.i
 function render(){
  const ewes=db.animals.filter(a=>!isLamb(a));
  const lambs=db.animals.filter(isLamb);
- $("animalCount").textContent=db.animals.length;$("weightCount").textContent=db.weights.length;
+ $("animalCount").textContent=db.animals.length;$("weightCount").textContent=db.weights.length;$("ramTotal").textContent=db.rams.length;
  $("eweTotal").textContent=ewes.length;$("lambTotal").textContent=lambs.length;$("lambPageTotal").textContent=lambs.length;
  $("animalList").classList.toggle("empty",!ewes.length);
  $("animalList").innerHTML=ewes.length?ewes.map(a=>{const kids=db.animals.filter(l=>l.motherId===a.id);return `<div class="animal"><div class="animal-main"><strong>${esc(label(a))}${a.name?" · "+esc(a.name):""}</strong><span class="muted">Søye · ${kids.length} avkom registrert</span>${kids.length?`<span class="muted">Lam: ${kids.map(k=>esc(label(k))).join(", ")}</span>`:""}</div><div class="animal-side"><strong class="animal-age">${esc(ageText(a))}</strong><button class="secondary" data-history-animal="${esc(a.id)}">Helse / notater</button><button class="secondary" data-edit-animal="${esc(a.id)}">Rediger</button><button class="secondary" data-add-lamb-to="${esc(a.id)}">Registrer lam</button></div></div>`}).join(""):"Ingen søyer registrerte enno.";
