@@ -1,4 +1,4 @@
-const CACHE="saueboka-cache-v24";
+const CACHE="saueboka-cache-v25";
 const FILES=["./","./index.html","./style.css","./app.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));
