@@ -7,7 +7,7 @@
 <title>SaueBoka</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <header>
@@ -59,6 +59,23 @@
       <article class="stat"><span>Lam totalt</span><strong id="lambTotal">0</strong></article>
     </div>
     <div id="animalList" class="list empty">Ingen dyr registrerte enno.</div>
+  </section>
+
+  <section id="animalHistory" class="page">
+    <button type="button" class="secondary" id="historyBack">← Tilbake til søyer</button>
+    <h2 id="historyAnimalTitle">Dyrehistorikk</h2>
+    <div class="panel history-panel">
+      <div class="history-year">
+        <button type="button" class="secondary" id="historyPrev">‹ Eldre år</button>
+        <strong id="historyYear"></strong>
+        <button type="button" class="secondary" id="historyNext">Nyare år ›</button>
+      </div>
+      <h3>Helse og behandling</h3>
+      <p id="historyHealth">Ingen helseopplysningar registrerte dette året.</p>
+      <h3>Notat</h3>
+      <p id="historyNote">Ingen notat registrerte dette året.</p>
+      <button type="button" id="historyEdit">Rediger opplysningar for dette året</button>
+    </div>
   </section>
 
   <section id="lambs" class="page">
@@ -119,7 +136,7 @@
   </section>
 </main>
 <footer>SaueBoka · Data blir lagra på denne eininga</footer>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 
 
 </body></html>
