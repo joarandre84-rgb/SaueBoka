@@ -7,7 +7,7 @@
 <title>SaueBoka</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header>
@@ -43,6 +43,7 @@
       <h3>Nytt dyr</h3>
       <label>Øyremerke / individnummer<input id="animalId" required placeholder="Til dømes NO 123456789"></label>
       <label>Namn (valfritt)<input id="animalName" placeholder="Namn"></label>
+      <label>Fødselsår<input id="animalBirthYear" type="number" min="1990" max="2100" placeholder="Til dømes 2021"></label>
       <label>Dyreslag / kjønn
         <select id="animalType" required>
           <option value="Søye">Søye</option>
@@ -117,7 +118,7 @@
   </section>
 </main>
 <footer>SaueBoka · Data blir lagra på denne eininga</footer>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 
 
 </body></html>
