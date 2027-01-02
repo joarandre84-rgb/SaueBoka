@@ -106,7 +106,8 @@
       <label>År<input id="ramYear" type="number" min="2000" max="2100" required></label>
       <label>Namn<input id="ramName" required placeholder="Namn på væren"></label>
       <label>Øyremerke / tag<input id="ramTag" required placeholder="Øyremerke eller tag"></label>
-      <label>Merknader<textarea id="ramNote" rows="2" placeholder="Andre opplysningar"></textarea></label>
+      <label>Helse / behandling<textarea id="ramHealth" rows="3" placeholder="Sjukdom, behandling, medisin og dato"></textarea></label>
+      <label>Notat<textarea id="ramNote" rows="2" placeholder="Andre opplysningar om væren"></textarea></label>
       <div class="actions"><button type="submit">Lagre vær</button><button type="button" class="secondary" id="cancelRam">Avbryt</button></div>
     </form>
     <div id="ramList" class="list empty">Ingen værar registrerte enno.</div>
@@ -138,7 +139,7 @@
   </section>
 </main>
 <footer>SaueBoka · Data blir lagra på denne eininga</footer>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 
 
 </body></html>
