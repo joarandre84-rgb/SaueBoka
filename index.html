@@ -7,7 +7,7 @@
 <title>SaueBoka</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <header>
@@ -63,18 +63,20 @@
 
   <section id="animalHistory" class="page">
     <button type="button" class="secondary" id="historyBack">← Tilbake til søyer</button>
-    <h2 id="historyAnimalTitle">Dyrehistorikk</h2>
+    <h2 id="historyAnimalTitle">Rediger søye</h2>
     <div class="panel history-panel">
+      <h3>Opplysningar om søya</h3>
+      <label>Øyremerke / individnummer<input id="historyTag"></label>
+      <label>Namn<input id="historyName"></label>
+      <label>Fødselsår<input id="historyBirthYear" type="number" min="1990" max="2100"></label>
       <div class="history-year">
         <button type="button" class="secondary" id="historyPrev">‹ Eldre år</button>
         <strong id="historyYear"></strong>
         <button type="button" class="secondary" id="historyNext">Nyare år ›</button>
       </div>
-      <h3>Helse og behandling</h3>
-      <p id="historyHealth">Ingen helseopplysningar registrerte dette året.</p>
-      <h3>Notat</h3>
-      <p id="historyNote">Ingen notat registrerte dette året.</p>
-      <button type="button" id="historyEdit">Rediger opplysningar for dette året</button>
+      <label>Helse og behandling dette året<textarea id="historyHealth" rows="4" placeholder="Sjukdom, behandling, medisin og dato"></textarea></label>
+      <label>Notat dette året<textarea id="historyNote" rows="4" placeholder="Andre opplysningar om søya"></textarea></label>
+      <button type="button" id="historySave">Lagre opplysningar</button>
     </div>
   </section>
 
@@ -136,7 +138,7 @@
   </section>
 </main>
 <footer>SaueBoka · Data blir lagra på denne eininga</footer>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 
 
 </body></html>
