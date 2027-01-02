@@ -7,7 +7,7 @@
 <title>SaueBoka</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <header>
@@ -49,8 +49,9 @@
           <option value="Søye">Søye</option>
         </select>
       </label>
-      <label>Helse / behandling<textarea id="animalHealth" rows="3" placeholder="Til dømes sjukdom, behandling, medisin eller dato"></textarea></label>
-      <label>Andre merknader<textarea id="animalNote" rows="2" placeholder="Andre opplysningar om dyret"></textarea></label>
+      <label>År for helse og notat<input id="animalRecordYear" type="number" min="1990" max="2100"></label>
+      <label>Helse / behandling dette året<textarea id="animalHealth" rows="3" placeholder="Til dømes sjukdom, behandling, medisin eller dato"></textarea></label>
+      <label>Notat dette året<textarea id="animalNote" rows="2" placeholder="Andre opplysningar om dyret"></textarea></label>
       <div class="actions"><button type="submit">Lagre dyr</button><button type="button" class="secondary" id="cancelAnimal">Avbryt</button></div>
     </form>
     <div class="stats animal-totals">
@@ -118,7 +119,7 @@
   </section>
 </main>
 <footer>SaueBoka · Data blir lagra på denne eininga</footer>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 
 
 </body></html>
