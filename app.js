@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const today=new Date();
 const isoToday=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
 $("weightDate").value=isoToday;$("lambDate").value=isoToday;$("ramYear").value=today.getFullYear();
-let editingLambId=null;
+let editingLambId=null;let editingAnimalId=null;
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function label(a){return a.tag||a.id}
@@ -18,7 +18,7 @@ function render(){
  $("animalCount").textContent=db.animals.length;$("weightCount").textContent=db.weights.length;
  $("eweTotal").textContent=ewes.length;$("lambTotal").textContent=lambs.length;$("lambPageTotal").textContent=lambs.length;
  $("animalList").classList.toggle("empty",!ewes.length);
- $("animalList").innerHTML=ewes.length?ewes.map(a=>{const kids=db.animals.filter(l=>l.motherId===a.id);return `<div class="animal"><div><strong>${esc(label(a))}${a.name?" · "+esc(a.name):""}</strong><span class="muted">Søye · ${kids.length} avkom registrert</span>${a.health?`<span class="muted">Helse: ${esc(a.health)}</span>`:""}${a.note?`<span class="muted">${esc(a.note)}</span>`:""}${kids.length?`<span class="muted">Lam: ${kids.map(k=>esc(label(k))).join(", ")}</span>`:""}</div><button class="secondary" data-add-lamb-to="${esc(a.id)}">Registrer lam</button></div>`}).join(""):"Ingen søyer registrerte enno.";
+ $("animalList").innerHTML=ewes.length?ewes.map(a=>{const kids=db.animals.filter(l=>l.motherId===a.id);return `<div class="animal"><div><strong>${esc(label(a))}${a.name?" · "+esc(a.name):""}</strong><span class="muted">Søye · ${kids.length} avkom registrert</span>${a.health?`<span class="muted">Helse: ${esc(a.health)}</span>`:""}${a.note?`<span class="muted">${esc(a.note)}</span>`:""}${kids.length?`<span class="muted">Lam: ${kids.map(k=>esc(label(k))).join(", ")}</span>`:""}</div><div class="actions"><button class="secondary" data-edit-animal="${esc(a.id)}">Rediger</button><button class="secondary" data-add-lamb-to="${esc(a.id)}">Registrer lam</button></div></div>`}).join(""):"Ingen søyer registrerte enno.";
  $("lambMother").innerHTML='<option value="">Vel mor</option>'+ewes.map(a=>`<option value="${esc(a.id)}">${esc(label(a))}${a.name?" · "+esc(a.name):""}</option>`).join("");
  $("lambFather").innerHTML='<option value="">Vel far (valfritt)</option>'+[...db.rams].sort((a,b)=>b.year-a.year).map(r=>`<option value="${esc(r.id)}">${esc(r.year)} · ${esc(r.name)} · ${esc(r.tag)}</option>`).join("");
  $("lambList").classList.toggle("empty",!lambs.length);
@@ -33,9 +33,10 @@ function render(){
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("addAnimalBtn").onclick=()=>{$("animalForm").hidden=false;$("animalId").focus()};
-$("cancelAnimal").onclick=()=>{$("animalForm").reset();$("animalForm").hidden=true};
-$("animalForm").onsubmit=e=>{e.preventDefault();const id=$("animalId").value.trim();if(db.animals.some(a=>a.id===id||a.tag===id)){alert("Dette individnummeret finst frå før.");return}db.animals.push({id,tag:id,name:$("animalName").value.trim(),type:"Søye",health:$("animalHealth").value.trim(),note:$("animalNote").value.trim()});$("animalForm").reset();$("animalForm").hidden=true;save()};
-$("animalList").onclick=e=>{const id=e.target.dataset.addLambTo;if(id){openLambForm(id)}};
+$("cancelAnimal").onclick=()=>{editingAnimalId=null;$("animalForm").reset();$("animalForm").querySelector("h3").textContent="Nytt dyr";$("animalForm").hidden=true};
+function openAnimalEdit(id){const a=db.animals.find(x=>x.id===id);if(!a)return;editingAnimalId=id;$("animalForm").querySelector("h3").textContent="Rediger søye";$("animalId").value=a.tag||a.id;$("animalName").value=a.name||"";$("animalHealth").value=a.health||"";$("animalNote").value=a.note||"";$("animalForm").hidden=false;showPage("animals");$("animalId").focus()}
+$("animalForm").onsubmit=e=>{e.preventDefault();const tag=$("animalId").value.trim();if(!tag){alert("Skriv inn øyremerke eller individnummer.");return}if(db.animals.some(a=>a.id!==editingAnimalId&&(a.tag===tag||(!a.tag&&a.id===tag)))){alert("Dette individnummeret finst frå før.");return}if(editingAnimalId){const a=db.animals.find(x=>x.id===editingAnimalId);if(!a)return;a.tag=tag;a.name=$("animalName").value.trim();a.health=$("animalHealth").value.trim();a.note=$("animalNote").value.trim()}else{if(db.animals.some(a=>a.id===tag||a.tag===tag)){alert("Dette individnummeret finst frå før.");return}db.animals.push({id:tag,tag,name:$("animalName").value.trim(),type:"Søye",health:$("animalHealth").value.trim(),note:$("animalNote").value.trim()})}editingAnimalId=null;$("animalForm").reset();$("animalForm").querySelector("h3").textContent="Nytt dyr";$("animalForm").hidden=true;save()};
+$("animalList").onclick=e=>{const editId=e.target.dataset.editAnimal;const motherId=e.target.dataset.addLambTo;if(editId){openAnimalEdit(editId)}else if(motherId){openLambForm(motherId)}};
 function openLambForm(motherId=""){editingLambId=null;$("lambForm").reset();$("lambForm").querySelector("h3").textContent="Nytt lam";$("lambTag").value="";$("lambType").value="Ukjent";$("lambDate").value=isoToday;$("lambMother").value=motherId;$("lambForm").hidden=false;showPage("lambs")}
 $("addLambBtn").onclick=()=>{if(!db.animals.some(a=>!isLamb(a))){alert("Registrer ei søye først.");return}openLambForm()};
 $("cancelLamb").onclick=()=>{$("lambForm").reset();$("lambForm").hidden=true;editingLambId=null};
